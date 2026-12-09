@@ -556,7 +556,7 @@ const defQ=v=>OSYNC.includes(v.id)?(("vmec" in svSel)?svSel.vmec:ocDays()):(v.id
 const svM=v=>v.m||"r";
 const isVeg=e=>["sn","rk"].includes(e.s)||(e.s==="us"&&/Las Vegas/.test(e.ci));
 const CHAMP=["pt","wt","rf","us","fw","ws","st"];
-const ctx=()=>{if(svEv==="")return "p";const e=ev[+svEv];return isVeg(e)?"v":e.s==="oc"?"o":["fl","ap"].includes(e.s)?"f":(CHAMP.includes(e.s)||e.n==="IAME GNC")?"c":"r"};
+const ctx=()=>{if(svEv==="")return "p";const e=ev[+svEv];return isVeg(e)?"v":["oc","am","th"].includes(e.s)?"o":["fl","ap"].includes(e.s)?"f":(CHAMP.includes(e.s)||e.n==="IAME GNC")?"c":"r"};
 const PR={o:{vmec:300},f:{vpit:1200,vmec:300,vmcost:1000,vka:900,vmsw:750,vkz2:1500,vkart:1000,vpar:800},c:{vpit:1250,coach:350,vpit2:2200,vka:1200,vkz2:2000,vx30:1500,vrtx:1500,vmsw:850,vmcost:1650,vmc2:2700,vvlr:1200,vsv:1500},st:{vmcost:1400,vmc2:2300}};
 const isSt=()=>svEv!==""&&ev[+svEv].s==="st";
 const DS={o:{vmec:{en:"Mechanic for the race, preparation day included",pt:"Mecânico na corrida, dia de preparação incluído",es:"Mecánico en la carrera, día de preparación incluido"}},f:{vpit:{en:"Your spot under the TKD / Evolution tent. Data / Coach included",pt:"Sua vaga na tenda TKD / Evolution. Data / Coach incluído",es:"Tu lugar en la carpa TKD / Evolution. Data / Coach incluido"},vmcost:{en:"Mechanic travel: hotel, catering and flights / transport included",pt:"Viagem do mecânico: hotel, catering e passagem / transporte incluídos",es:"Viaje del mecánico: hotel, catering y vuelos / transporte incluidos"}}};
