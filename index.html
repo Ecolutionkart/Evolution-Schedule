@@ -588,7 +588,7 @@ function renderSvc(){const t=T[L],up=ev.filter(e=>dn(e.b)>=today);let c={};try{c
  const vals={sv_name:keep("sv_name"),sv_email:keep("sv_email"),sv_phone:keep("sv_phone"),sv_driver:keep("sv_driver"),sv_class:keep("sv_class"),sv_kart:keep("sv_kart"),sv_notes:$("sv_notes")?$("sv_notes").value:""};
  const f=(id,lab,type="text",ac="")=>`<div><label for="${id}">${esc(lab)}</label><input id="${id}" type="${type}" ${ac?`autocomplete="${ac}"`:""} value="${esc(vals[id])}"></div>`;
  $("svi").innerHTML=`<div class="svh"><h2>${esc(t.svcT)}</h2><button class="x" id="svX" aria-label="${esc(t.close)}" style="border:1px solid var(--line);background:none;border-radius:10px;min-width:44px;min-height:44px;font-size:20px">×</button></div>
- <label for="svE">${esc(t.svEv)}</label><select id="svE"><option value="">${esc(t.svOther)}</option>${up.map(e=>`<option value="${e.i}"${String(e.i)===svEv?" selected":""}>${esc(evLab(e))}</option>`).join("")}</select>
+ <label for="svE">${esc(t.svEv)}</label><select id="svE" autocomplete="off"><option value="">${esc(t.svOther)}</option>${up.map(e=>`<option value="${e.i}"${String(e.i)===svEv?" selected":""}>${esc(evLab(e))}</option>`).join("")}</select>
  <label>${esc(t.pick)}</label><div class="svs" id="svL"></div><div class="svT" id="svT"></div>
  <h3 style="font-size:26px;margin-top:24px">${esc(t.you)}</h3>
  <div class="g2">${f("sv_name",t.f_name,"text","name")}${f("sv_driver",t.f_driver)}</div>
@@ -597,7 +597,7 @@ function renderSvc(){const t=T[L],up=ev.filter(e=>dn(e.b)>=today);let c={};try{c
  <label for="sv_notes">${esc(t.f_notes)}</label><textarea id="sv_notes">${esc(vals.sv_notes)}</textarea>
  <button class="mapb" id="svSend" style="margin-top:18px">${esc(t.send)}</button><p class="svM" id="svM" aria-live="polite"></p>`;
  $("svGo").textContent=t.send;updSvc()}
-function updSvc(){const t=T[L];
+function updSvc(){const t=T[L];{const s=$("svE");if(s&&s.value!==svEv){svEv=s.value;for(const k in svSel){const v=SV.find(y=>y.id===k);if(hidden(v))delete svSel[k]}}}
  $("svL").innerHTML=SV.filter(v=>!hidden(v)).map(v=>{const on=v.id in svSel,q=svSel[v.id];
   const bl=blocked(v);return `<div class="sv${on?" on":""}${bl?" off":""}"><button class="svt" data-tg="${v.id}" aria-pressed="${on}"${bl?" disabled":""}><i>${on?"✓":""}</i><span><b>${esc(v.n[L])}</b><small>${esc(dsc(v)[L])}${v.orl?` · ${esc(t.orl)}`:""}${v.part?` · ${esc(t.parts)}`:""}${bl&&SINGLE[v.id]&&twoOn()?`<em class="np">${esc(t.use2)}</em>`:bl&&pkgOf(v)?`<em class="np">${esc(t.inc)}: ${esc(SV.find(y=>y.id===pkgOf(v)).n[L])}</em>`:""}${reqBy(v)?`<em class="np">${esc(t.req)}: ${esc(SV.find(y=>y.id===reqBy(v)).n[L])}</em>`:""}</small></span><span class="pr">${esc(money(pr(v)))}<small> ${esc(t["u_"+v.u])}</small></span></button>
   ${on&&v.u!=="ev"?(kLock(v)?`<div class="stp"><div><span style="text-align:left;min-width:0">${esc(svQ(v,q))}</span></div><em>${esc(money(pr(v)*q))}</em></div>`:`<div class="stp"><div><button data-dec="${v.id}" aria-label="−">−</button><span>${esc(svQ(v,q))}</span><button data-inc="${v.id}" aria-label="+">+</button></div><em>${esc(money(pr(v)*q))}</em></div>`):""}</div>`}).join("");
@@ -638,6 +638,8 @@ document.addEventListener("click",x=>{const g=x.target;
  const bk=g.closest("#bookOne");if(bk){close();openSvc(+bk.dataset.x);return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("svc").classList.contains("on"))closeSvc()});
+const svResync=()=>{if($("svc").classList.contains("on")&&$("svE")&&$("svE").value!==svEv)updSvc()};
+window.addEventListener("pageshow",svResync);document.addEventListener("visibilitychange",svResync);window.addEventListener("focus",svResync);
 render();
 }
 </script>
